@@ -19,8 +19,8 @@ Status: **atualizar a cada PR**.
 | Proxy de sessão + guarda de rota | ✅ |
 | Estrutura de pastas do SDD (`features/`, `components/`, `lib/`, `specs/`) | ✅ |
 | Documentação: ARCHITECTURE, DATA_MODEL, SECURITY, TESTING, ADRs | ✅ |
-| CI GitHub Actions (lint → typecheck → test → e2e) | ⬜ |
-| Configurar provedores OAuth (Google, Apple) no Supabase | ⬜ |
+| CI GitHub Actions (lint → typecheck → test → e2e) — `.github/workflows/ci.yml` | ✅ |
+| ~~Configurar provedores OAuth (Google, Apple)~~ — descartado: login só por email e senha, conta criada pelo convite (ADR-0002 revisada) | — |
 | `develop` protegida no GitHub | ⬜ |
 | Ambiente local Supabase (portas 544xx) + migrations 0001–0009 aplicadas | ✅ |
 | Seed de desenvolvimento (`scripts/seed.mjs`) | ✅ |
@@ -30,11 +30,11 @@ Status: **atualizar a cada PR**.
 
 | Item | Ref | Status |
 | --- | --- | --- |
-| Migration `0001` enums + `profiles` + trigger `on_auth_user_created` | §23 | ⬜ |
-| Funções auxiliares RLS (`auth_org_ids`, `is_org_member`, `has_org_role`, `shares_network`) | SECURITY | ⬜ |
-| Trigger `set_updated_at` | — | ⬜ |
-| `supabase/seed.sql` (fábrica demo, 2 revendedoras, rede) | — | ⬜ |
-| Suíte de testes de RLS com 2 tenants | RNF-SEC-002 | ⬜ |
+| Migration `0001` enums + `profiles` + trigger `on_auth_user_created` | §23 | ✅ |
+| Funções auxiliares RLS (`auth_org_ids`, `is_org_member`, `has_org_role`, `shares_network`) — migrations 0002/0003 | SECURITY | ✅ |
+| Trigger `set_updated_at` (migration 0006) | — | ✅ |
+| Seed de demonstração (fábrica, 2 revendedoras, rede) — em `scripts/seed.mjs`, não em `seed.sql` | — | ✅ |
+| Suíte de testes de RLS com 2 tenants (`*.integration.test.ts` de cada feature) | RNF-SEC-002 | ✅ |
 
 As demais migrations acompanham cada feature.
 
@@ -57,10 +57,10 @@ As demais migrations acompanham cada feature.
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | **auth** | 1 | RF-AUTH-001..004 | login | Fase 0 | ✅ |
 | 2 | **organizations** | 1 | base RF-NET, RF-AUTH-004 | — | auth | ✅ |
-| 3 | **network** | 1 / 6 | RF-NET-001..008 | rede conectada 1·2, perfil da revendedora | organizations | 🟨 back-end + telas base + email de convite pelo Supabase Auth (senha definida no aceite); perfil público da revendedora (`/rede/revendedoras/[id]`, migration 0044, VES-65) |
-| 4 | **catalog** | 2 | RF-PROD-001..006 | novo produto, detalhes do produto, inventário | organizations | 🟨 CRUD funcional; upload e gestão de fotos (capa, remover), archive UI (arquivar publica o estoque como ofertas na rede, VES-69, `0025`), gestão de categorias (`/produtos/categorias` + filtro) e edição das variações (VES-68, `0027`) prontos |
+| 3 | **network** | 1 / 6 | RF-NET-001..008 | rede conectada 1·2, perfil da revendedora | organizations | ✅ back-end + telas base + email de convite pelo Supabase Auth (senha definida no aceite); perfil público da revendedora (`/rede/revendedoras/[id]`, migration 0044, VES-65) |
+| 4 | **catalog** | 2 | RF-PROD-001..006 | novo produto, detalhes do produto, inventário | organizations | ✅ CRUD funcional; upload e gestão de fotos (capa, remover), archive UI (arquivar publica o estoque como ofertas na rede, VES-69, `0025`), gestão de categorias (`/produtos/categorias` + filtro) e edição das variações (VES-68, `0027`) prontos |
 | 5 | **inventory** | 3 | RF-INV-001..006 | inventário, detalhes do produto | catalog | ✅ RPCs + controles + histórico de movimentações por variação; tela de inventário pendente |
-| 6 | **customers** | 3 | RF-CUSTOMER-001..004 | clientes, detalhes do cliente | organizations | 🟨 CRUD + histórico; falta editar/arquivar na UI |
+| 6 | **customers** | 3 | RF-CUSTOMER-001..004 | clientes, detalhes do cliente | organizations | ✅ CRUD + histórico + editar/arquivar na UI |
 | 7 | **sales** | 3 | RF-SALE-001..009 | registrar venda, vendas | inventory, customers | ✅ confirmar/cancelar transacional + telas |
 | 8 | **offers** | 4 | RF-OFFER-001..007 | detalhes da oferta, rede | inventory, network | ✅ publicar/cancelar + feed com busca e foto + detalhe; peers veem o produto pela projeção pública (0022); fotos próprias da oferta (0026, VES-106); filtros do feed pendentes |
 | 9 | **negotiations** | 5 | RF-NEG-001..009 | negociações, chat de negociação | offers | ✅ proposta→aceite→conclusão transacional + timeline |
@@ -91,7 +91,7 @@ Cada feature: `SPEC → ACCEPTANCE → TESTS` (em `specs/<feature>/`) → migrat
 | Responsividade em smartphone | RNF-USA-001/002 |
 | Acessibilidade WCAG 2.1 AA nos fluxos principais | RNF-ACC-001 |
 | Performance < 2s nas páginas principais | RNF-PERF-001/002 |
-| Matriz de rastreabilidade 100% (RF → US → AC → TC) | SDD §32/§38 |
+| Matriz de rastreabilidade 100% (RF → US → AC → TC) — gerada em [`specs/TRACEABILITY.md`](../specs/TRACEABILITY.md) por `npm run spec:trace` | SDD §32/§38 |
 | Teste com fábrica + revendedoras | SDD §39 Sprint 7 |
 | Release `v1.0.0` | — |
 
@@ -99,7 +99,7 @@ Cada feature: `SPEC → ACCEPTANCE → TESTS` (em `specs/<feature>/`) → migrat
 
 | Tema | Decisão | ADR |
 | --- | --- | --- |
-| Login social | Habilitado (Google, Apple) + onboarding por convite | 0002 |
+| Login social | Revisada: sem login social; email e senha, conta criada pelo convite | 0002 |
 | Gerenciador de pacotes | npm | — |
 | Supabase | Projeto único | 0003 |
 | Branching | `develop` primeiro, depois `main` | CONTRIBUTING |
