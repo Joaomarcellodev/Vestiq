@@ -2,7 +2,7 @@
 
 ## Pré-requisitos
 
-- Node.js `>= 20.9` (ver `.nvmrc`)
+- Node.js `>= 22` (ver `.nvmrc`)
 - npm `>= 10`
 - Docker (para `supabase start`)
 - Supabase CLI (instalado como devDependency: `npx supabase`)
@@ -11,9 +11,9 @@
 
 ```bash
 npm install
-cp .env.example .env.local        # preencher com as chaves do Supabase
-npx supabase start                # sobe Postgres/Auth locais
-npm run db:reset                  # aplica migrations + seed
+cp .env.example .env.local        # preencher com as chaves que o `supabase start` imprime
+npx supabase start                # sobe Postgres/Auth locais e aplica as migrations
+node scripts/seed.mjs             # contas, rede, catálogo e estoque de demonstração
 npm run dev
 ```
 
@@ -32,9 +32,11 @@ App em `http://localhost:3000`.
 | `npm run test:coverage`             | cobertura                                  |
 | `npm run test:e2e`                  | Playwright                                 |
 | `npm run db:start` / `db:stop`      | Supabase local                             |
-| `npm run db:reset`                  | recria o banco local (migrations + seed)   |
+| `npm run db:reset`                  | recria o banco local (só migrations)       |
 | `npm run db:diff`                   | gera migration a partir de mudanças locais |
 | `npm run db:types`                  | regenera `src/types/database.ts`           |
+| `npm run spec:trace`                | matriz de rastreabilidade RF → AC → TC     |
+| `npm run spec:check`                | falha se um RF ficar sem spec ou sem TC    |
 
 ## Specification-Driven Development
 
@@ -112,7 +114,7 @@ Checklist:
 - [ ] sem secrets; sem chave `NEXT_PUBLIC_` nova indevida
 - [ ] migration revisada; `database.ts` regenerado
 - [ ] documentação e `IMPLEMENTATION_PLAN.md` atualizados
-- [ ] rastreabilidade: todo `RF-*` da feature em pelo menos um `TC-*`
+- [ ] rastreabilidade: todo `RF-*` da feature em pelo menos um `TC-*`, testes citam o `TC-*` e `npm run spec:check` passa
 
 ## Estilo de código
 

@@ -2,9 +2,9 @@
 
 # Vestiq
 
-### Gestão inteligente para lojas de moda.
+### A plataforma que conecta marcas e revendedoras.
 
-Centralize produtos, estoque, clientes e vendas em uma plataforma simples, moderna e eficiente.
+Gestão para quem revende · Rede para quem cresce · Valor para quem fabrica
 
 <br />
 
@@ -12,223 +12,131 @@ Centralize produtos, estoque, clientes e vendas em uma plataforma simples, moder
 <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
 <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
 <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+<img src="https://img.shields.io/badge/Stripe-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Stripe" />
 
 </div>
 
 ---
 
-## Sobre o Vestiq
+## Sobre
 
-O **Vestiq** é uma plataforma de gestão desenvolvida para simplificar a operação de lojas de moda.
+O **Vestiq** é uma plataforma **B2B2B** para redes de revenda de moda. A
+**fábrica** contrata o Vestiq e o oferece à sua rede; as **revendedoras** usam a
+plataforma para gerir o próprio negócio e fazer o estoque parado circular dentro
+da rede.
 
-Produtos, variações, estoque, clientes e vendas são centralizados em um único ambiente, proporcionando maior controle sobre a operação e informações mais claras para tomada de decisão.
+```text
+                FÁBRICA  ── contrata o Vestiq
+                   │
+              REDE PRIVADA
+     ┌─────────────┼─────────────┐
+ Revendedora A  Revendedora B  Revendedora C
+     └──── ofertas e negociação de estoque ────┘
+```
 
-O produto foi projetado com foco em **simplicidade, confiabilidade e escalabilidade**.
+| Pilar | O que a plataforma faz |
+| --- | --- |
+| **Gerir** | catálogo com variações (cor × tamanho) e fotos, estoque derivado de movimentações, clientes, vendas com baixa atômica, dashboard |
+| **Conectar** | rede privada da fábrica, convite de revendedoras, perfil público, painel da rede para a fábrica |
+| **Negociar** | ofertas visíveis só dentro da rede, proposta → aceite → conclusão com transferência transacional de estoque, chat e notificações em tempo real |
+| **Abastecer** | busca de fornecedores, pedidos de abastecimento, pagamento com cartão (Stripe) e comissão da plataforma (Stripe Connect) |
+| **Confiança** | avaliação de transações concluídas, denúncias e painel de moderação |
 
 ---
 
-## Funcionalidades
+## Specification-Driven Development
 
-- **Produtos** — cadastro e gerenciamento do catálogo.
-- **Variações** — controle individual por tamanho, cor e SKU.
-- **Estoque** — entradas, saídas, ajustes e histórico de movimentações.
-- **Clientes** — cadastro e histórico de compras.
-- **Vendas** — registro de itens, descontos e formas de pagamento.
-- **Dashboard** — indicadores essenciais da operação.
-- **Relatórios** — acompanhamento de vendas e estoque.
-- **Controle de acesso** — autenticação e permissões por perfil.
+O Vestiq foi construído com **SDD**: nenhuma feature começou pelo código.
+
+```text
+PROBLEMA → REQUISITO (RF) → USER STORY (US) → CRITÉRIO DE ACEITAÇÃO (AC)
+         → CASO DE TESTE (TC) → DESIGN TÉCNICO → TASKS → IMPLEMENTAÇÃO → VALIDAÇÃO
+```
+
+| Camada | Onde | O que tem |
+| --- | --- | --- |
+| Produto | [`docs/SDD.md`](./docs/SDD.md) | visão, perfis, requisitos funcionais e não funcionais, Definition of Ready / Done, política de cobertura |
+| Especificações | [`specs/`](./specs/) | 17 features, cada uma com `SPEC.md`, `ACCEPTANCE.md` (Gherkin) e `TESTS.md` (matriz RF → AC → TC) |
+| Decisões | [`docs/adr/`](./docs/adr/) | 13 Architecture Decision Records |
+| Design técnico | [`docs/`](./docs/) | arquitetura, modelo de dados, segurança, testes, desempenho |
+| Prova | testes em `src/` e `e2e/` | cada teste cita o caso que prova: `it("… (TC-NEG-11)")` |
+| Rastreabilidade | [`specs/TRACEABILITY.md`](./specs/TRACEABILITY.md) | matriz **gerada** a partir das specs e dos testes (`npm run spec:trace`) |
+
+Exemplo de um requisito do documento de produto até o banco:
+[`specs/README.md` → Exemplo ponta a ponta](./specs/README.md#exemplo-ponta-a-ponta--concluir-uma-negociação).
+Mapa completo da documentação: [`docs/README.md`](./docs/README.md).
 
 ---
 
 ## Stack
 
-| Tecnologia       | Utilização                                     |
-| ---------------- | ---------------------------------------------- |
-| **Next.js**      | Framework principal da aplicação               |
-| **React**        | Construção da interface                        |
-| **TypeScript**   | Tipagem e segurança do código                  |
-| **Tailwind CSS** | Interface e responsividade                     |
-| **Supabase**     | PostgreSQL, autenticação e serviços de backend |
-| **Git**          | Controle de versão                             |
-| **GitHub**       | Colaboração, revisão e gerenciamento do código |
+| Camada | Tecnologia |
+| --- | --- |
+| Aplicação | Next.js 16 (App Router, Server Actions), React 19, TypeScript estrito |
+| Interface | Tailwind CSS, Atomic Design, Motion, Recharts |
+| Backend | Supabase — PostgreSQL com RLS, Auth, Storage, Realtime |
+| Regras críticas | funções PostgreSQL transacionais (venda, transferência, pedido) — [ADR-0004](./docs/adr/0004-atomic-operations-via-postgres-functions.md) |
+| Pagamentos | Stripe Checkout + Connect — [ADR-0012](./docs/adr/0012-payment-provider.md) |
+| Validação | Zod, compartilhado entre cliente e servidor |
+| Testes | Vitest + Testing Library (unit, integration, component), Playwright (e2e e acessibilidade), k6 (carga e estresse) |
+| Entrega | GitHub Actions, Netlify |
 
----
-
-## Arquitetura
-
-O Vestiq utiliza uma arquitetura modular, mantendo responsabilidades bem definidas entre interface, domínio, serviços e infraestrutura.
+## Estrutura
 
 ```text
+docs/        produto (SDD), arquitetura, ADRs, segurança, testes, deploy
+specs/       uma pasta por feature: SPEC · ACCEPTANCE · TESTS
 src/
-├── app/
-├── components/
-├── features/
-├── services/
-├── lib/
-├── types/
-└── utils/
+├── app/         rotas (App Router) — só roteamento e composição
+├── components/  design system: atoms → molecules → organisms → templates
+├── features/    um diretório por domínio: actions, queries, validation, componentes, testes
+├── lib/         env, clientes Supabase, utilitários
+└── types/       tipos gerados do banco
+supabase/    migrations SQL versionadas (tabelas, RLS, funções transacionais)
+e2e/         testes Playwright dos fluxos principais
+scripts/     seed de demonstração, testes de carga, rastreabilidade
 ```
 
-Essa organização favorece **manutenção, reutilização, testabilidade e evolução contínua** do produto.
-
-### Domínio
-
-O catálogo diferencia **produtos** de suas **variações comerciais**.
-
-```text
-Camiseta Básica
-│
-├── Preto / P
-├── Preto / M
-├── Preto / G
-│
-├── Branco / P
-├── Branco / M
-└── Branco / G
-```
-
-Cada variação possui seu próprio identificador e controle de estoque, permitindo maior precisão sobre a disponibilidade dos produtos.
-
----
-
-## Estrutura de Dados
-
-Principais entidades do domínio:
-
-```text
-stores
-profiles
-
-categories
-products
-product_variants
-
-inventory_movements
-
-customers
-
-sales
-sale_items
-payments
-```
-
----
-
-## Segurança
-
-A aplicação adota práticas de segurança como:
-
-- autenticação de usuários;
-- autorização baseada em perfis;
-- Row Level Security (RLS);
-- validação de operações críticas;
-- proteção de rotas;
-- gerenciamento seguro de variáveis de ambiente;
-- separação entre credenciais públicas e privilegiadas.
+Detalhes em [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md).
 
 ---
 
 ## Executando localmente
 
-### 1. Clone o projeto
-
-```bash
-git clone <URL_DO_REPOSITORIO>
-cd vestiq
-```
-
-### 2. Instale as dependências
+Pré-requisitos: Node.js 22 (`.nvmrc`), Docker.
 
 ```bash
 npm install
+npx supabase start          # Postgres, Auth, Storage e Realtime locais + migrations
+cp .env.example .env.local  # preencher com as chaves que o comando acima imprime
+node scripts/seed.mjs       # contas, rede, catálogo, estoque e oferta de demonstração
+npm run dev                 # http://localhost:3000
 ```
 
-### 3. Configure o ambiente
+Contas de demonstração (senha `vestiq123`):
 
-Crie o arquivo `.env.local` com base no `.env.example`.
+| Email | Perfil |
+| --- | --- |
+| `fabrica@vestiq.dev` | administradora da fábrica (Fábrica Modah) |
+| `revenda@vestiq.dev` | revendedora com vendas e estoque (Atelier Sarah) |
+| `revenda2@vestiq.dev` | segunda revendedora da rede (Clara Boutique) |
 
-```env
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-```
+## Comandos principais
 
-### 4. Inicie o ambiente de desenvolvimento
+| Comando | O quê |
+| --- | --- |
+| `npm run dev` | servidor de desenvolvimento |
+| `npm test` | testes unit, component e integration (Vitest; integration exige o Supabase local) |
+| `npm run test:e2e` | testes de ponta a ponta (Playwright) |
+| `npm run lint` · `npm run typecheck` | qualidade estática |
+| `npm run spec:trace` | matriz de rastreabilidade RF → AC → TC → teste |
+| `npm run spec:check` | falha se um requisito ficar sem spec ou sem caso de teste |
 
-```bash
-npm run dev
-```
-
-A aplicação estará disponível em:
-
-```text
-http://localhost:3000
-```
-
----
-
-## Desenvolvimento
-
-O projeto utiliza Pull Requests e revisão de código para integração de novas funcionalidades.
-
-```text
-main
- ↑
-develop
- ↑
-├── feature/*
-├── fix/*
-└── refactor/*
-```
-
-Os commits seguem o padrão **Conventional Commits**:
-
-```text
-feat:     nova funcionalidade
-fix:      correção
-refactor: refatoração
-test:     testes
-docs:     documentação
-chore:    manutenção
-```
-
----
-
-## Roadmap
-
-O desenvolvimento do Vestiq está concentrado inicialmente nos principais fluxos da operação:
-
-- [ ] Autenticação e controle de acesso
-- [ ] Produtos e categorias
-- [ ] Variações e SKUs
-- [ ] Controle de estoque
-- [ ] Clientes
-- [ ] Vendas
-- [ ] Dashboard
-- [ ] Relatórios
-- [ ] Estabilização do MVP
-
-Evoluções posteriores poderão incluir gestão de fornecedores, compras, inventário, código de barras, múltiplas lojas e integrações externas.
+Lista completa, fluxo de Git e checklist de PR em [`CONTRIBUTING.md`](./CONTRIBUTING.md).
 
 ---
 
 ## Equipe
 
-**Tech Lead & Developer**
-[João Marcello](https://github.com/Joaomarcellodev)
-
-**Developer Software**
-[Wellyson Santos](https://github.com/wss124)
-
-
-
----
-
-<div align="center">
-
-### Vestiq
-
-**Gestão inteligente para lojas de moda.**
-
-Construído com foco em simplicidade, confiabilidade e evolução contínua.
-
-</div>
+- **Tech Lead & Developer** — [João Marcello](https://github.com/Joaomarcellodev)
+- **Developer Software** — [Wellyson Santos](https://github.com/wss124)
