@@ -1,7 +1,7 @@
 # Documentação Vestiq
 
 Índice da documentação técnica do projeto. A visão de produto e os requisitos
-funcionais canônicos vivem em **`README.md — Vestiq MVP - SDD.md`** (o SDD).
+funcionais canônicos vivem em **[`SDD.md`](./SDD.md)** (o SDD).
 
 ## Referência técnica
 
