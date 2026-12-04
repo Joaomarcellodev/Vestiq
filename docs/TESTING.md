@@ -50,6 +50,11 @@ transferência transacional), autorização, isolamento de dados.
   (`login`, `createUser` via admin API, `latestEmailBody` via Mailpit `54424`,
   `toast`/`formAlert` locators).
 - Nomear pelo comportamento: `it("bloqueia venda acima do estoque disponível")`.
+- **Citar o caso de teste da spec** no nome do `it`/`describe` ou num comentário:
+  `it("refuses more units than the offer has left (TC-NEG-03)")`. Faixas valem
+  (`TC-MOD-01..06`, `TC-NET-12/13`). É assim que `npm run spec:trace` liga o teste
+  ao requisito e gera [`specs/TRACEABILITY.md`](../specs/TRACEABILITY.md);
+  `npm run spec:check` falha se um RF ficar sem caso de teste.
 
 ## Harness de Server Actions (`src/test/`)
 

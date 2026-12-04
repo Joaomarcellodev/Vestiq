@@ -1,31 +1,73 @@
 # Documentação Vestiq
 
-Índice da documentação técnica do projeto. A visão de produto e os requisitos
-funcionais canônicos vivem em **[`SDD.md`](./SDD.md)** (o SDD).
+O Vestiq segue **Specification-Driven Development (SDD)**: o produto é descrito
+antes de ser construído, cada feature tem uma especificação revisada, e cada
+teste aponta para o requisito que ele prova. Esta pasta guarda o *porquê* e o
+*como*; o *o quê* de cada feature fica em [`../specs/`](../specs/).
 
-## Referência técnica
+## Como a documentação se encaixa
+
+```
+ docs/SDD.md ──────────────► specs/<feature>/ ──────────────► src/ · supabase/ · e2e/
+ produto e requisitos         SPEC · ACCEPTANCE · TESTS        código e testes que citam
+ (RF, RNF, DoR, DoD)          (RF → US → AC → TC)              os ids dos casos (TC-…)
+        │                              │                                │
+        └──────── docs/adr/ ───────────┘                                │
+                  decisões técnicas e o motivo delas                    │
+                                                                         ▼
+                         specs/TRACEABILITY.md  ◄── npm run spec:trace (gerado)
+```
+
+## 1. Produto — o quê e por quê
 
 | Documento | Conteúdo |
 | --- | --- |
-| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Estrutura de pastas, camadas, App Router, Server Actions, fluxo de dados |
-| [`DATA_MODEL.md`](./DATA_MODEL.md) | Entidades, relacionamentos, enums, movimentações de estoque, migrations |
-| [`SECURITY.md`](./SECURITY.md) | Autenticação, RLS, multi-tenancy, segredos, checklist de PR |
-| [`TESTING.md`](./TESTING.md) | Estratégia de testes, ferramentas, cobertura, regras críticas |
-| [`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) | Roadmap de implementação por sprint/feature e dependências |
-| [`adr/`](./adr/) | Architecture Decision Records |
+| [**SDD.md**](./SDD.md) | Documento canônico do produto: visão, perfis, privacidade, **requisitos funcionais (§9–§18)** e **não funcionais (§19)**, processo SDD (§29–§38), sprints (§39) e fluxo de Git |
 
-## Especificações (SDD)
+Seções para começar: §1 Visão · §5 Escopo do MVP · §29 Specification-Driven
+Development · §32 Rastreabilidade · §36 Definition of Ready · §37 Definition of
+Done · §38 Política de cobertura.
 
-Cada feature do MVP tem sua pasta em [`../specs/`](../specs/) com `SPEC.md`,
-`ACCEPTANCE.md` e `TESTS.md`. Ver [`../specs/README.md`](../specs/README.md) para
-o processo e a matriz de rastreabilidade.
+## 2. Especificações — o quê de cada feature
 
-## Design
+| Documento | Conteúdo |
+| --- | --- |
+| [`../specs/README.md`](../specs/README.md) | Processo, anatomia de uma spec, exemplo ponta a ponta e índice das 17 features |
+| [`../specs/TRACEABILITY.md`](../specs/TRACEABILITY.md) | Matriz RF → AC → TC → teste automatizado, **gerada** a partir das specs e dos testes |
+| [`../specs/_templates/`](../specs/_templates/) | Modelos de `SPEC.md`, `ACCEPTANCE.md` e `TESTS.md` |
 
-`design/` contém, por tela: `screen.png` (referência visual) e `code.html`
-(protótipo Tailwind). O design system está em `design/vestiq_core/DESIGN.md` e
-foi portado para [`../tailwind.config.ts`](../tailwind.config.ts).
+## 3. Decisões — por que assim
 
-> Duas capturas estão corrompidas no export original (`vestiq_vendas/screen.png`,
-> `vestiq_rede_conectada_1/screen.png`); usar o `code.html` correspondente como
-> referência até um novo export.
+| Documento | Conteúdo |
+| --- | --- |
+| [`adr/`](./adr/) | 13 Architecture Decision Records (contexto, decisão, consequências), do convite como único onboarding ao Stripe como provedor de pagamento |
+
+## 4. Design técnico — como
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`ARCHITECTURE.md`](./ARCHITECTURE.md) | Stack, princípios, estrutura de pastas, camadas, Server Actions e fluxo de dados |
+| [`DATA_MODEL.md`](./DATA_MODEL.md) | Entidades, relacionamentos, enums, movimentações de estoque e migrations |
+| [`SECURITY.md`](./SECURITY.md) | Autenticação, RLS, isolamento multi-tenant, segredos e checklist de PR |
+| [`design/`](./design/) | Referência visual por tela (`screen.png` + `code.html`) e o design system em [`design/vestiq_core/DESIGN.md`](./design/vestiq_core/DESIGN.md), portado para o [`tailwind.config.ts`](../tailwind.config.ts) |
+
+## 5. Qualidade — como provamos
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`TESTING.md`](./TESTING.md) | Metas, pirâmide (unit, integration, component, e2e), ferramentas, convenções, regras críticas e CI |
+| [`PERF.md`](./PERF.md) | Latência das requisições (RNF-PERF): diagnóstico, medições em produção e a decisão da ADR-0013 |
+| [`LOAD_TEST.md`](./LOAD_TEST.md) | Teste de carga: cenário, resultados e gargalos |
+| [`STRESS_TEST.md`](./STRESS_TEST.md) | Teste de estresse: pontos de ruptura e recuperação |
+
+## 6. Entrega e operação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`IMPLEMENTATION_PLAN.md`](./IMPLEMENTATION_PLAN.md) | Roadmap por fase e feature, dependências e status |
+| [`DEPLOY.md`](./DEPLOY.md) | Deploy no Netlify (CLI e painel), variáveis de ambiente, Supabase e troubleshooting |
+| [`../CONTRIBUTING.md`](../CONTRIBUTING.md) | Branches, Conventional Commits e checklist de Pull Request |
+
+> Duas capturas de design estão corrompidas no export original
+> (`vestiq_vendas/screen.png`, `vestiq_rede_conectada_1/screen.png`); use o
+> `code.html` correspondente como referência.
