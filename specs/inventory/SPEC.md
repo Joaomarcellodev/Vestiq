@@ -1,6 +1,6 @@
 # SPEC-005 — Estoque e Movimentações
 
-- **Status:** Rascunho
+- **Status:** Implementada — pendências listadas em Tasks
 - **Sprint:** 3 (Operations)
 - **Requisitos SDD:** RF-INV-001..006; SDD §12, §27
 - **Telas:** `vestiq_invent_rio`, `vestiq_detalhes_do_produto` (tabela de variantes)
@@ -114,10 +114,10 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migration `inventory_movements` + policy append-only + `check` de saldo
-- [ ] RPC `record_inventory_entry`, `adjust_inventory` + trigger `balance_after`
-- [ ] Actions finas + `validation.ts`
-- [ ] Tela de inventário (busca, filtros, chips de status)
+- [x] Migration `inventory_movements` + policy append-only + `check` de saldo
+- [x] RPC `record_inventory_entry`, `adjust_inventory` + trigger `balance_after`
+- [x] Actions finas + `validation.ts`
+- [ ] Tela de inventário (busca, filtros, chips de status) — pendente: hoje o saldo aparece na lista de produtos e no detalhe
 - [x] Histórico da variação (filtro por tipo, paginação, link para a origem)
-- [ ] Limiar de estoque baixo por organização (settings)
-- [ ] Testes: invariante saldo=soma, bloqueio de negativo, append-only, RLS
+- [ ] Limiar de estoque baixo por organização (settings) — pendente: limiar fixo `DEFAULT_LOW_STOCK_THRESHOLD = 3`
+- [x] Testes: invariante saldo=soma, bloqueio de negativo, append-only, RLS

@@ -1,6 +1,6 @@
 # SPEC-007 — Vendas
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 3 (Operations)
 - **Requisitos SDD:** RF-SALE-001..009; SDD §14
 - **Telas:** `vestiq_registrar_venda`, `vestiq_vendas`
@@ -116,9 +116,9 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migrations `sales`, `sale_items` + policies
-- [ ] RPC `confirm_sale`, `cancel_sale` (transacionais, com estorno)
-- [ ] `validation.ts` (payload de venda) + cálculo de totais (`utils`)
-- [ ] Tela registrar venda (seleção de cliente/produto, itens, pagamento, resumo)
-- [ ] Tela de vendas (resumo + transações) + detalhe/cancelamento
-- [ ] Testes: rollback em falha parcial, bloqueio de negativo, estorno, concorrência, RLS
+- [x] Migrations `sales`, `sale_items` + policies
+- [x] RPC `confirm_sale`, `cancel_sale` (transacionais, com estorno)
+- [x] `validation.ts` (payload de venda) + cálculo de totais (`utils`)
+- [x] Tela registrar venda (seleção de cliente/produto, itens, pagamento, resumo)
+- [x] Tela de vendas (resumo + transações) + detalhe/cancelamento
+- [x] Testes: rollback em falha parcial, bloqueio de negativo, estorno, concorrência, RLS

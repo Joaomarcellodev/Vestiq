@@ -17,7 +17,7 @@ const up = await supabaseUp();
 const d = up ? describe : describe.skip;
 
 // VES-89 — the owner edits an open offer's price, quantity and note.
-d("edit an offer (VES-89)", () => {
+d("edit an offer (VES-89, TC-OFFER-19)", () => {
   let ctx: Awaited<ReturnType<typeof setup>>;
 
   async function setup() {

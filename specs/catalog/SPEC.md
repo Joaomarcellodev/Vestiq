@@ -1,6 +1,6 @@
 # SPEC-004 — Catálogo (Categorias, Produtos, Variações)
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 2 (Catalog)
 - **Requisitos SDD:** RF-PROD-001..006; SDD §11, §21 (domínio produto × variação);
   extensão pós-MVP RF-PROD-007 (condições de atacado da fábrica)
@@ -119,10 +119,10 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migrations `categories`, `products`, `product_variants` + policies + trigger de denormalização
-- [ ] Storage bucket + policies
-- [ ] Actions: `createCategory`, `createProduct` (com variações + entrada inicial), `updateProduct`, `archiveProduct`, `archiveVariant`
-- [ ] `validation.ts` (Zod) para produto/variação
-- [ ] Telas: novo produto, detalhe do produto, lista/inventário
-- [ ] `utils/currency.ts` + `MoneyInput` + cálculo de margem
-- [ ] Testes: unicidade de SKU, margem, arquivamento, RLS
+- [x] Migrations `categories`, `products`, `product_variants` + policies + trigger de denormalização
+- [x] Storage bucket + policies
+- [x] Actions: `createCategory`, `createProduct` (com variações + entrada inicial), `updateProduct`, `archiveProduct`, `archiveVariant` (variação arquivada pela RPC `update_product`, migration 0027)
+- [x] `validation.ts` (Zod) para produto/variação
+- [x] Telas: novo produto, detalhe do produto, lista/inventário
+- [x] `utils/currency.ts` + `MoneyInput` + cálculo de margem (`PriceField` no lugar de `MoneyInput`)
+- [x] Testes: unicidade de SKU, margem, arquivamento, RLS
