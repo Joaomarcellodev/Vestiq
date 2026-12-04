@@ -1,6 +1,6 @@
 # SPEC-010 — Dashboards (Revendedora e Fábrica)
 
-- **Status:** Rascunho
+- **Status:** Implementada — pendências listadas em Tasks
 - **Sprint:** 3→6 (revendedora incremental) · 6 (fábrica)
 - **Requisitos SDD:** RF-DASH-001, RF-FACTORY-DASH-001; SDD §17, §18
 - **Telas:** `vestiq_dashboard` (revendedora). Dashboard da fábrica: nova tela.
@@ -111,8 +111,8 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] `queries` do dashboard da revendedora (faturamento, ticket, mais vendidos, estoque baixo, ofertas ativas, negociações pendentes, highlights)
-- [ ] Views agregadas da rede + `queries` do dashboard da fábrica
-- [ ] Componentes de card (bento) + estados vazios
-- [ ] Tela do dashboard da revendedora (portar design) e da fábrica (nova)
-- [ ] Testes: cálculos, limiar de estoque, **ausência de dados privados na resposta da fábrica**, estados vazios
+- [ ] `queries` do dashboard da revendedora (faturamento, ticket, mais vendidos, estoque baixo, ofertas ativas, negociações pendentes, highlights) — pendente: "highlights da rede"; os demais indicadores estão prontos
+- [x] Views agregadas da rede + `queries` do dashboard da fábrica (view `factory_network_stats`, migration 0028)
+- [x] Componentes de card (bento) + estados vazios
+- [x] Tela do dashboard da revendedora (portar design) e da fábrica (nova)
+- [x] Testes: cálculos, limiar de estoque, **ausência de dados privados na resposta da fábrica**, estados vazios

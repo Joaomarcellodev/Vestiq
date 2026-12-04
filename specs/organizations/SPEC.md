@@ -1,6 +1,6 @@
 # SPEC-002 — Organizações e Membros
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 1
 - **Requisitos SDD:** base para RF-NET-*, RF-AUTH-004; SDD §24, §25, §28
 - **ADRs:** [0003](../../docs/adr/0003-single-supabase-project.md)
@@ -107,9 +107,9 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migration `organizations` + `organization_members` + enums
-- [ ] Funções RLS + policies base
-- [ ] `getActiveOrganization`, `listMyOrganizations`, `requireOrgRole`
-- [ ] Estado "aguardando convite"
-- [ ] Seed: PLATFORM + 1 FACTORY + 2 RESELLER
-- [ ] Testes de RLS com 2 tenants
+- [x] Migration `organizations` + `organization_members` + enums
+- [x] Funções RLS + policies base
+- [x] `getActiveOrganization`, `listMyOrganizations`, `requireOrgRole` (`requireOrgRole` virou `requireRole`)
+- [x] Estado "aguardando convite"
+- [x] Seed: PLATFORM + 1 FACTORY + 2 RESELLER (`scripts/seed.mjs`)
+- [x] Testes de RLS com 2 tenants

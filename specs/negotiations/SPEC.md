@@ -1,6 +1,6 @@
 # SPEC-009 — Negociação e Transferência de Estoque
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 5 (Negotiations)
 - **Requisitos SDD:** RF-NEG-001..009; SDD §16, §33 (exemplo de AC)
 - **Telas:** `vestiq_negocia_es`, `vestiq_chat_de_negocia_o`
@@ -130,9 +130,9 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] `ADR.md` local: como a variação recebida entra no catálogo da compradora
-- [ ] Migrations `negotiations`, `negotiation_events` + policies
-- [ ] Função `negotiation_transition()` (guardas de estado) + `complete_negotiation` (transacional)
-- [ ] Actions: proposta, aceitar, rejeitar, cancelar, concluir, mensagem
-- [ ] Telas: painel (Recebidas/Enviadas) e negociação (timeline + card + input)
-- [ ] Testes: toda transição legal/ilegal, transferência transacional, rollback, RLS, concorrência com venda local
+- [ ] `ADR.md` local: como a variação recebida entra no catálogo da compradora — decisão implementada (reaproveita o produto da compradora, TC-NEG-11), registro em ADR pendente
+- [x] Migrations `negotiations`, `negotiation_events` + policies
+- [x] Função `negotiation_transition()` (guardas de estado) + `complete_negotiation` (transacional)
+- [x] Actions: proposta, aceitar, rejeitar, cancelar, concluir, mensagem
+- [x] Telas: painel (Recebidas/Enviadas) e negociação (timeline + card + input)
+- [x] Testes: toda transição legal/ilegal, transferência transacional, rollback, RLS, concorrência com venda local

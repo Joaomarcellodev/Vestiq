@@ -21,16 +21,16 @@ Cadeia medida (SDD §32): `RF` (requisito) → `AC` (critério de aceitação) �
 
 | Spec | Status | RF | AC | TC | TC automatizados | |
 | --- | --- | ---: | ---: | ---: | ---: | --- |
-| [SPEC-001 — Autenticação e Controle de Acesso](./auth/SPEC.md) | Em implementação | 4 | 13 | 14 | 0 (0%) | `░░░░░░░░░░` |
-| [SPEC-002 — Organizações e Membros](./organizations/SPEC.md) | Rascunho | 3 | 8 | 8 | 0 (0%) | `░░░░░░░░░░` |
-| [SPEC-003 — Rede da Fábrica (Conectar)](./network/SPEC.md) | Rascunho | 8 | 18 | 16 | 4 (25%) | `███░░░░░░░` |
-| [SPEC-004 — Catálogo (Categorias, Produtos, Variações)](./catalog/SPEC.md) | Rascunho | 7 | 22 | 22 | 12 (55%) | `█████░░░░░` |
-| [SPEC-005 — Estoque e Movimentações](./inventory/SPEC.md) | Rascunho | 6 | 12 | 12 | 2 (17%) | `██░░░░░░░░` |
-| [SPEC-006 — Clientes](./customers/SPEC.md) | Rascunho | 4 | 10 | 11 | 0 (0%) | `░░░░░░░░░░` |
-| [SPEC-007 — Vendas](./sales/SPEC.md) | Rascunho | 9 | 13 | 13 | 9 (69%) | `███████░░░` |
-| [SPEC-008 — Ofertas na Rede (Marketplace privado)](./offers/SPEC.md) | Rascunho | 9 | 18 | 19 | 7 (37%) | `████░░░░░░` |
-| [SPEC-009 — Negociação e Transferência de Estoque](./negotiations/SPEC.md) | Rascunho | 13 | 24 | 23 | 20 (87%) | `█████████░` |
-| [SPEC-010 — Dashboards (Revendedora e Fábrica)](./dashboard/SPEC.md) | Rascunho | 2 | 11 | 11 | 0 (0%) | `░░░░░░░░░░` |
+| [SPEC-001 — Autenticação e Controle de Acesso](./auth/SPEC.md) | Implementada | 4 | 13 | 14 | 0 (0%) | `░░░░░░░░░░` |
+| [SPEC-002 — Organizações e Membros](./organizations/SPEC.md) | Implementada | 3 | 8 | 8 | 0 (0%) | `░░░░░░░░░░` |
+| [SPEC-003 — Rede da Fábrica (Conectar)](./network/SPEC.md) | Implementada | 8 | 18 | 16 | 4 (25%) | `███░░░░░░░` |
+| [SPEC-004 — Catálogo (Categorias, Produtos, Variações)](./catalog/SPEC.md) | Implementada | 7 | 22 | 22 | 12 (55%) | `█████░░░░░` |
+| [SPEC-005 — Estoque e Movimentações](./inventory/SPEC.md) | Implementada — pendências listadas em Tasks | 6 | 12 | 12 | 2 (17%) | `██░░░░░░░░` |
+| [SPEC-006 — Clientes](./customers/SPEC.md) | Implementada | 4 | 10 | 11 | 0 (0%) | `░░░░░░░░░░` |
+| [SPEC-007 — Vendas](./sales/SPEC.md) | Implementada | 9 | 13 | 13 | 9 (69%) | `███████░░░` |
+| [SPEC-008 — Ofertas na Rede (Marketplace privado)](./offers/SPEC.md) | Implementada — pendências listadas em Tasks | 9 | 18 | 19 | 7 (37%) | `████░░░░░░` |
+| [SPEC-009 — Negociação e Transferência de Estoque](./negotiations/SPEC.md) | Implementada | 13 | 24 | 23 | 20 (87%) | `█████████░` |
+| [SPEC-010 — Dashboards (Revendedora e Fábrica)](./dashboard/SPEC.md) | Implementada — pendências listadas em Tasks | 2 | 11 | 11 | 0 (0%) | `░░░░░░░░░░` |
 | [SPEC-011 — Fornecedores (busca de fornecedores e produtos para reposição)](./suppliers/SPEC.md) | Implementada | 4 | 10 | 11 | 11 (100%) | `██████████` |
 | [SPEC-012 — Pedidos de abastecimento (compra direta do fornecedor)](./supply-orders/SPEC.md) | Implementada | 8 | 13 | 14 | 12 (86%) | `█████████░` |
 | [SPEC-013 — Notificações em tempo real](./notifications/SPEC.md) | Implementada | 3 | 7 | 7 | 7 (100%) | `██████████` |

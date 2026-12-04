@@ -1,6 +1,6 @@
 # SPEC-006 — Clientes
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 3 (Operations)
 - **Requisitos SDD:** RF-CUSTOMER-001..004; SDD §13
 - **Telas:** `vestiq_clientes`, `vestiq_detalhes_do_cliente`
@@ -96,9 +96,9 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migration `customers` + policies + unique CPF por org
-- [ ] Actions: `createCustomer`, `updateCustomer`, `archiveCustomer`, `addCustomerNote`
-- [ ] `queries`: `listCustomers` (busca/filtro), `getCustomerWithHistory`
-- [ ] `utils/cpf.ts` (validação)
-- [ ] Telas: lista e detalhe
-- [ ] Testes: validação de CPF, agregados, RLS (2 tenants)
+- [x] Migration `customers` + policies + unique CPF por org
+- [x] Actions: `createCustomer`, `updateCustomer`, `archiveCustomer`, `addCustomerNote` (observações como campo `notes` do cliente)
+- [x] `queries`: `listCustomers` (busca/filtro), `getCustomerWithHistory`
+- [x] `utils/cpf.ts` (validação)
+- [x] Telas: lista e detalhe
+- [x] Testes: validação de CPF, agregados, RLS (2 tenants)
