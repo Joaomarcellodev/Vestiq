@@ -22,6 +22,7 @@
 | RF-OFFER-003     | AC-OFFER-003-02      | TC-OFFER-16 | integration (concorr.) | sim (estoque)     |
 | RF-OFFER-003     | AC-OFFER-003-02      | TC-OFFER-17 | integration            | sim (estoque)     |
 | RF-OFFER-003     | AC-OFFER-003-03      | TC-OFFER-18 | integration            | sim (estoque)     |
+| RF-OFFER-009     | AC-OFFER-009-01      | TC-OFFER-19 | integration            | sim (autorização) |
 
 ## Casos de teste
 
@@ -97,6 +98,10 @@ integration · **crítica** · `archive_product_to_offers` acima do livre → re
 
 integration · **crítica** · saldo 5, ofertas de 2 (antiga) e 3 (nova): venda de 2 → nova = 1, antiga = 2; venda de mais 2 → nova = 0 `CANCELLED`, antiga = 1.
 
+### TC-OFFER-19 — Editar oferta (VES-89)
+
+integration · **crítica (autorização)** · dona muda preço, quantidade e observação → salvo, marcado como editado e visível no feed; quantidade acima do estoque livre → "Estoque livre insuficiente"; negociação em andamento → bloqueado; outra revendedora da rede → sem permissão (`edit-offer.integration.test.ts`).
+
 ## Cobertura de RF
 
-`RF-OFFER-001..008` ✔
+`RF-OFFER-001..009` ✔
