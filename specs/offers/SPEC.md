@@ -1,6 +1,6 @@
 # SPEC-008 — Ofertas na Rede (Marketplace privado)
 
-- **Status:** Rascunho
+- **Status:** Implementada — pendências listadas em Tasks
 - **Sprint:** 4 (Network Marketplace)
 - **Requisitos SDD:** RF-OFFER-001..007; SDD §8, §15
 - **Telas:** `vestiq_detalhes_da_oferta`, `vestiq_rede_conectada_1/2`, `vestiq_perfil_da_revendedora`
@@ -117,10 +117,10 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migration `offers` + policies (dono + peer da rede) + enum de status
-- [ ] Actions: `publishOffer`, `cancelOffer`; recalculo de `quantity_remaining`/`status`
+- [x] Migration `offers` + policies (dono + peer da rede) + enum de status
+- [x] Actions: `publishOffer`, `cancelOffer`; recalculo de `quantity_remaining`/`status`
 - [x] `queries`: `listNetworkOffers` com busca por texto e `getOffer` sobre a projeção
       pública `list_visible_offers` (migration 0022, VES-23)
-- [ ] Filtros do feed (marca, categoria, tamanho, preço)
-- [ ] Telas: feed da rede, detalhe da oferta, publicar oferta (a partir do produto)
-- [ ] Testes: limite de quantidade, RLS entre redes, projeção sem dados privados, transições de status
+- [ ] Filtros do feed (marca, categoria, tamanho, preço) — pendente: o feed tem busca por texto, sem filtros por campo
+- [x] Telas: feed da rede, detalhe da oferta, publicar oferta (a partir do produto)
+- [x] Testes: limite de quantidade, RLS entre redes, projeção sem dados privados, transições de status

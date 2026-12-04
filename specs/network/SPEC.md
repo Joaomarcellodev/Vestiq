@@ -1,6 +1,6 @@
 # SPEC-003 — Rede da Fábrica (Conectar)
 
-- **Status:** Rascunho
+- **Status:** Implementada
 - **Sprint:** 1 (criação/convite/aceite) · 6 (gestão pela fábrica)
 - **Requisitos SDD:** RF-NET-001..008; SDD §3 (pilar CONECTAR), §26
 - **Telas:** `vestiq_rede_conectada_1`, `vestiq_rede_conectada_2`, `vestiq_perfil_da_revendedora`
@@ -123,11 +123,11 @@ Ver [`TESTS.md`](./TESTS.md).
 
 ## Tasks
 
-- [ ] Migrations `factory_networks`, `network_members` + policies
-- [ ] Actions: `createNetwork`, `inviteReseller`, `acceptInvite`, `setMemberActive`, `reinvite`
-- [ ] Envio de email de convite (Supabase / provider)
-- [ ] Página `/convite/[token]`
-- [ ] Tela diretório da rede (revendedora)
+- [x] Migrations `factory_networks`, `network_members` + policies
+- [x] Actions: `createNetwork`, `inviteReseller`, `acceptInvite`, `setMemberActive`, `reinvite` (`reinvite` virou `resendInvite`)
+- [x] Envio de email de convite (Supabase / provider)
+- [x] Página `/convite/[token]`
+- [x] Tela diretório da rede (revendedora)
 - [x] Perfil público da revendedora (VES-65): `/rede/revendedoras/[id]`, links na oferta, no feed e na negociação; cidade editável em `/perfil`
-- [ ] Tela de membros da rede (fábrica)
-- [ ] Testes de RLS (rede A × rede B) + expiração de token
+- [x] Tela de membros da rede (fábrica)
+- [x] Testes de RLS (rede A × rede B) + expiração de token

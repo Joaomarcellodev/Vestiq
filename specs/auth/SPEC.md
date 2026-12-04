@@ -1,6 +1,6 @@
 # SPEC-001 — Autenticação e Controle de Acesso
 
-- **Status:** Em implementação
+- **Status:** Implementada
 - **Sprint:** 1 (Identity & Network)
 - **Requisitos SDD:** RF-AUTH-001, RF-AUTH-002, RF-AUTH-003, RF-AUTH-004
 - **Telas:** `docs/design/vestiq_login`
@@ -154,8 +154,8 @@ Ver [`TESTS.md`](./TESTS.md).
 - [x] Route Handler `/auth/callback`
 - [x] Tela `/login` (mobile + desktop) conforme design
 - [x] Grupo `(app)` protegido + placeholder de dashboard
-- [ ] Migration `profiles` + trigger `on_auth_user_created`
-- [ ] `requireRole()` / `requireOrgRole()` + testes
-- [ ] Tela "aguardando convite"
+- [x] Migration `profiles` + trigger `on_auth_user_created`
+- [x] `requireRole()` / `requireOrgRole()` + testes (como `requireRole` / `requireActiveOrganization` em `features/organizations/queries.ts`)
+- [x] Tela "aguardando convite"
 - [x] Link "Esqueci minha senha" → fluxo de recuperação (`/recuperar-senha` + `/redefinir-senha`)
-- [ ] E2E: login, logout, guarda de rota, open-redirect
+- [x] E2E: login, logout, guarda de rota, open-redirect
